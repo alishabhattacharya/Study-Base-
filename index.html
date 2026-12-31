@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Base</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 STUDY BASE</h1>
+    <p>Your world. Your progress.</p>
+</header>
+
+<main>
+    <div class="dashboard">
+        <section class="base-column">
+
+            <div class="base-name-panel">
+                <h2>🏡 Name Your Secret Base</h2>
+                <div class="base-name-input">
+                    <input id="baseNameInput" type="text" maxlength="30"
+                           placeholder="Enter your base name...">
+                    <button id="saveBaseName">Save Name</button>
+                </div>
+                <h3 id="displayBaseName">My Secret Base</h3>
+                <p id="baseNameMessage"></p>
+            </div>
+
+            <h2>🏡 My Secret Base</h2>
+            <p class="instructions">
+                Arrow keys to move | A: Shop | Z: Customise | E: Sit/Stand
+            </p>
+
+            <div id="room">
+                <div class="wall-decoration">🌼</div>
+
+                <div class="furniture bed">🛏️</div>
+                <div class="furniture desk">📚</div>
+                <div class="furniture chair">🪑</div>
+                <div class="furniture lamp">💡</div>
+
+                <div id="player">🧑‍🎓</div>
+
+                <!-- PHONE-ONLY GAME CONTROLLER -->
+                <div id="mobileController" aria-label="Mobile game controller">
+
+                    <div class="controller-left">
+                        <div class="dpad">
+                            <button class="direction up" data-direction="up"
+                                    aria-label="Move up">▲</button>
+                            <button class="direction left" data-direction="left"
+                                    aria-label="Move left">◀</button>
+                            <button class="direction down" data-direction="down"
+                                    aria-label="Move down">▼</button>
+                            <button class="direction right" data-direction="right"
+                                    aria-label="Move right">▶</button>
+                            <div class="dpad-center"></div>
+                        </div>
+
+                        <div class="joystick-area">
+                            <div id="joystick">
+                                <div id="joystickKnob"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controller-right">
+                        <button class="game-button button-y" data-action="custom"
+                                aria-label="Customise character">Y</button>
+                        <button class="game-button button-x" data-action="shop"
+                                aria-label="Open shop">X</button>
+                        <button class="game-button button-b" data-action="close"
+                                aria-label="Close menu">B</button>
+                        <button class="game-button button-a" data-action="sit"
+                                aria-label="Sit or stand">A</button>
+                    </div>
+                </div>
+            </div>
+
+            <p id="position">Welcome home!</p>
+            <p id="saveStatus">Progress saves automatically.</p>
+        </section>
+
+        <aside class="sidebar">
+
+            <section class="wallet">
+                <h2>🪙 Your Wallet</h2>
+                <p class="wallet-amount">
+                    <span id="coins">0</span> coins
+                </p>
+            </section>
+
+            <section class="study-panel">
+                <h2>📖 Study Session</h2>
+                <p>Complete 25 minutes of studying to earn 15 coins.</p>
+
+                <div id="timer">25:00</div>
+                <p id="timerStatus">Ready when you are!</p>
+
+                <div class="timer-buttons">
+                    <button id="startButton">Start Studying</button>
+                    <button id="pauseButton" disabled>Pause</button>
+                    <button id="resetButton">Reset</button>
+                </div>
+
+                <p class="reward">🏆 Session reward: 15 coins</p>
+            </section>
+
+            <section class="stats-panel">
+                <h2>📊 My Study Statistics</h2>
+                <div class="stat">
+                    <span>Total study time</span>
+                    <strong id="totalMinutes">0 minutes</strong>
+                </div>
+                <div class="stat">
+                    <span>Completed sessions</span>
+                    <strong id="completedSessions">0</strong>
+                </div>
+                <div class="stat">
+                    <span>Total coins earned from studying</span>
+                    <strong id="studyCoins">0</strong>
+                </div>
+            </section>
+        </aside>
+    </div>
+</main>
+
+<!-- SHOP -->
+<div id="shopMenu" class="overlay">
+    <div class="shop-window">
+        <button id="closeShop" class="close-button">X</button>
+        <h2>🛍️ Secret Base Shop</h2>
+        <p>Your coins: <span id="shopCoins">0</span> 🪙</p>
+        <div id="shopItems"></div>
+        <p id="shopMessage">Choose something for your base!</p>
+    </div>
+</div>
+
+<!-- BOARD EDITOR -->
+<div id="boardEditor" class="overlay">
+    <div class="board-window">
+        <button id="closeBoard" class="close-button">X</button>
+        <h2 id="boardTitle">My Board</h2>
+        <p>Write whatever you want here!</p>
+        <textarea id="boardText" placeholder="Start writing your notes..."
+                  rows="10"></textarea>
+        <button id="saveBoard">Save Writing</button>
+        <p id="boardMessage"></p>
+    </div>
+</div>
+
+<!-- CHARACTER CUSTOMISATION -->
+<div id="customMenu" class="overlay">
+    <div class="custom-window">
+        <button id="closeCustom" class="close-button">X</button>
+        <h2>👗 Character Customisation</h2>
+        <p>Make your avatar your own!</p>
+        <div id="avatarPreview">🧑‍🎓</div>
+        <h3>Choose your character</h3>
+        <div id="avatarChoices" class="choice-grid"></div>
+        <h3>Choose your outfit colour</h3>
+        <div id="outfitChoices" class="choice-grid"></div>
+        <p id="customMessage">Your choices save automatically!</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
